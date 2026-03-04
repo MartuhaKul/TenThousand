@@ -1,0 +1,69 @@
+query Forms {
+  forms {
+    id
+    title
+    description
+    createdAt
+  }
+}
+
+query Form($id: ID!) {
+  form(id: $id) {
+    id
+    title
+    description
+    createdAt
+    questions {
+      id
+      title
+      type
+      required
+      options
+    }
+  }
+}
+
+mutation CreateForm($title: String!, $description: String, $questions: [QuestionInput!]) {
+  createForm(title: $title, description: $description, questions: $questions) {
+    id
+    title
+    description
+    createdAt
+    questions {
+      id
+      title
+      type
+      required
+      options
+    }
+  }
+}
+
+mutation SubmitResponse($formId: ID!, $answers: [AnswerInput!]) {
+  submitResponse(formId: $formId, answers: $answers) {
+    id
+    formId
+    submittedAt
+    answers {
+      questionId
+      value
+    }
+  }
+}
+
+query Responses($formId: ID!) {
+  responses(formId: $formId) {
+    id
+    formId
+    submittedAt
+    answers {
+      questionId
+      value
+    }
+  }
+}
+
+mutation DeleteForm($id: ID!) {
+  deleteForm(id: $id)
+}
+
